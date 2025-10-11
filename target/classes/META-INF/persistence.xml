@@ -6,7 +6,14 @@
              version="3.0">
 
     <persistence-unit name="myPersistenceUnit" transaction-type="RESOURCE_LOCAL">
+
+        <!--Tells JPA to use Hibernate as the implementation.
+        Hibernate is the library that does the actual work behind JPA — mapping Java classes to database tables.-->
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!--
+        Declares the Java class (Employee) that is mapped to a database table.
+        JPA needs to know which classes are entities.-->
         <class>com.example.entities.Employee</class>
         <properties>
             <!-- JDBC connection -->

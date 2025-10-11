@@ -1,9 +1,14 @@
 package com.example;
 
 import com.example.entities.Employee;
+import com.example.persistence.CustomPersistenceUnitInfo;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import org.hibernate.jpa.HibernatePersistenceProvider;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class main {
     public static void main(String[] args) {
@@ -19,7 +24,16 @@ public class main {
         * Should be created once per application (e.g., at startup).
         * Used to create EntityManager instances.
         * */
+
+        Map<String,String> props = new HashMap<>();
+        props.put("hibernate.show_sql" , "true");
+        props.put("hibernate.hbm2ddl.auto","create");
+
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("myPersistenceUnit");
+
+        //here we provide custom implementation of Persistence.xml file to load hibernate config
+        EntityManagerFactory emf2 = new HibernatePersistenceProvider()
+                .createContainerEntityManagerFactory(new CustomPersistenceUnitInfo() , props);
 
         /*
         * This creates an EntityManager from the factory.
@@ -28,13 +42,13 @@ public class main {
         * Tracks entity objects (like Employee) in memory.
         * Query the database.
         * */
-        EntityManager em = emf.createEntityManager();  //represent Context
+        EntityManager em = emf2.createEntityManager();  //represent Context
 
         try {
             em.getTransaction().begin();
 
             Employee emp = new Employee();
-            emp.setId(2L);
+            emp.setId(1L);
             emp.setName("Captain");
 
             em.persist(emp); // add this to persistence context
